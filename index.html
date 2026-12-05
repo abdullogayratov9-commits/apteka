@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shifo Apteka — Zamonaviy Onlayn Dorixona</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                        },
+                        slate: {
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Maxsus animatsiyalar va dizayn detallari */
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        /* Suzuvchi (Floating) animatsiya ayol va dori qutisi uchun */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-14px);
+            }
+        }
+
+        .animate-float {
+            animation: float 4.5s ease-in-out infinite;
+        }
+
+        /* Orqa fon pufakchalari animatsiyasi */
+        @keyframes floatBubble {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.25;
+            }
+            50% {
+                transform: translateY(-30px) rotate(180deg);
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(0) rotate(360deg);
+                opacity: 0.25;
+            }
+        }
+
+        .bg-bubble {
+            animation: floatBubble 8s ease-in-out infinite;
+        }
+
+        /* Scroll Reveal animatsiyalari */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Karta hover effekti */
+        .medicine-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .medicine-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 25px -5px rgba(16, 185, 129, 0.12), 0 8px 10px -6px rgba(16, 185, 129, 0.08);
+            border-color: #10b981;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #10b981;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #059669;
+        }
+
+        /* Kategoriya tugmalari */
+        .cat-btn.active {
+            background-color: #10b981;
+            color: white;
+            box-shadow: 0 4px 14px 0 rgba(16, 185, 129, 0.39);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-500 selection:text-white">
+
+    <!-- ==================== NAVBAR (YUQORI MENYU) ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logotip -->
+                <a href="#bosh-sahifa" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center text-white shadow-lg shadow-emerald-500/30 group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-staff-snake text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="text-xl font-extrabold tracking-tight text-slate-900">Shifo<span class="text-emerald-600">Apteka</span></span>
+                        <span class="block text-[11px] font-medium text-slate-500 -mt-1">24/7 Sog'liq Hamrohi</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menyu -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#bosh-sahifa" class="text-sm font-semibold text-slate-700 hover:text-emerald-600 transition-colors">Bosh sahifa</a>
+                    <a href="#dorilar" class="text-sm font-semibold text-slate-700 hover:text-emerald-600 transition-colors">Dorilar</a>
+                    <a href="#buyurtma" class="text-sm font-semibold text-slate-700 hover:text-emerald-600 transition-colors">Buyurtma berish</a>
+                    <a href="#afzalliklar" class="text-sm font-semibold text-slate-700 hover:text-emerald-600 transition-colors">Biz haqimizda</a>
+                    <a href="#aloqa" class="text-sm font-semibold text-slate-700 hover:text-emerald-600 transition-colors">Aloqa</a>
+                </nav>
+
+                <!-- Tezkor Buyurtma Tugmasi (Desktop) -->
+                <div class="hidden md:flex items-center gap-3">
+                    <a href="#buyurtma" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-emerald-600 text-white text-sm font-semibold shadow-md transition-all duration-300 flex items-center gap-2">
+                        <i class="fa-solid fa-paper-plane text-xs"></i>
+                        <span>Buyurtma</span>
+                    </a>
+                </div>
+
+                <!-- Mobil Hamburger Tugmasi -->
+                <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl text-slate-700 hover:bg-emerald-50 hover:text-emerald-600 transition-colors focus:outline-none" aria-label="Menyuni ochish">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobil Menyu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-6 space-y-2 shadow-xl">
+            <a href="#bosh-sahifa" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-600">Bosh sahifa</a>
+            <a href="#dorilar" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-600">Dorilar katalogi</a>
+            <a href="#buyurtma" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-600">Buyurtma berish</a>
+            <a href="#afzalliklar" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-600">Biz haqimizda</a>
+            <a href="#aloqa" class="mobile-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-600">Aloqa</a>
+        </div>
+    </header>
+
+    <!-- ==================== HERO BO'LIMI (BOSH SAHIFA) ==================== -->
+    <section id="bosh-sahifa" class="relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden bg-gradient-to-b from-emerald-50/70 via-white to-slate-50">
+        <!-- Orqa fon dekorativ pufakchalar -->
+        <div class="absolute top-24 left-10 text-emerald-200/60 text-5xl bg-bubble pointer-events-none"><i class="fa-solid fa-capsules"></i></div>
+        <div class="absolute bottom-20 left-1/3 text-emerald-200/50 text-4xl bg-bubble pointer-events-none" style="animation-delay: 2s;"><i class="fa-solid fa-heart-pulse"></i></div>
+        <div class="absolute top-32 right-1/4 text-emerald-200/60 text-6xl bg-bubble pointer-events-none" style="animation-delay: 4s;"><i class="fa-solid fa-kit-medical"></i></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Chap tomon: Matn va Tezkor Qidiruv -->
+                <div class="lg:col-span-6 space-y-6 text-center lg:text-left reveal active">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-emerald-100/80 text-emerald-700 text-xs sm:text-sm font-bold tracking-wide">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                        <span>O'zbekiston bo'ylab ishonchli dorixona</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 leading-tight">
+                        Sog'lig'ingiz uchun <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-500 to-teal-600">eng sifatli</span> dori vositalari
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Barcha turdagi sertifikatlangan dorilar, vitaminlar va tibbiy buyumlar. Uydan chiqmasdan qidiring va bir zumda buyurtma bering!
+                    </p>
+
+                    <!-- Hero Tezkor Qidiruv -->
+                    <div class="max-w-lg mx-auto lg:mx-0 relative">
+                        <div class="flex items-center bg-white rounded-2xl p-2 shadow-xl shadow-slate-200/60 border border-slate-200 focus-within:border-emerald-500 focus-within:ring-4 focus-within:ring-emerald-500/10 transition-all">
+                            <i class="fa-solid fa-magnifying-glass text-slate-400 pl-3 pr-2 text-lg"></i>
+                            <input type="text" id="hero-search" placeholder="Dori nomini yozing (masalan: Kyupen)..." class="w-full py-2.5 px-2 text-slate-800 placeholder-slate-400 focus:outline-none text-sm sm:text-base bg-transparent">
+                            <button onclick="scrollToSearch()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-colors shrink-0 shadow-md shadow-emerald-600/20">
+                                Qidirish
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Harakatga chaqiruvchi tugmalar -->
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#dorilar" class="px-7 py-3.5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold shadow-lg shadow-slate-900/20 transition-all flex items-center gap-2.5">
+                            <i class="fa-solid fa-pills"></i>
+                            <span>Dorilarni ko'rish</span>
+                        </a>
+                        <a href="#buyurtma" class="px-7 py-3.5 rounded-2xl bg-white hover:bg-emerald-50 text-slate-800 border border-slate-200 font-semibold shadow-sm transition-all flex items-center gap-2.5">
+                            <i class="fa-solid fa-truck-fast text-emerald-600"></i>
+                            <span>Tezkor buyurtma</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- O'ng tomon: Qo'lida KYUPEN ushlab bizga qarab turgan ayol SVG illustratsiyasi -->
+                <div class="lg:col-span-6 flex justify-center items-center relative reveal active">
+                    <!-- Orqa yorug'lik doirasi -->
+                    <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-gradient-to-tr from-emerald-200/70 to-teal-100/50 blur-2xl -z-10"></div>
+                    
+                    <div class="relative w-full max-w-md animate-float">
+                        <!-- Zamonaviy SVG Ayol Farmatsevt / Mijoz qo'lida Kyupen bilan -->
+                        <svg viewBox="0 0 420 460" class="w-full h-auto drop-shadow-2xl" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Orqa fon doira -->
+                            <circle cx="210" cy="235" r="180" fill="#ecfdf5" stroke="#10b981" stroke-width="3" stroke-dasharray="10 8"/>
+                            
+                            <!-- Ayolning sochlari (orqa qism) -->
+                            <path d="M140 140 C120 190, 120 270, 145 290 L275 290 C300 270, 300 190, 280 140 C265 95, 155 95, 140 140 Z" fill="#1e293b"/>
+                            
+                            <!-- Tana va Oq Xalat (Farmatsevt kiyimi) -->
+                            <path d="M115 410 C115 320, 145 275, 210 275 C275 275, 305 320, 305 410 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="3"/>
+                            <!-- Ichki ko'ylak (Zumrad yashil) -->
+                            <path d="M180 275 L210 345 L240 275 Z" fill="#10b981"/>
+                            <!-- Xalat yoqasi -->
+                            <path d="M175 275 L155 315 L195 335 L210 345" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round"/>
+                            <path d="M245 275 L265 315 L225 335 L210 345" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linejoin="round"/>
+                            
+                            <!-- Bo'yin -->
+                            <rect x="193" y="235" width="34" height="45" rx="15" fill="#fde68a" stroke="#f59e0b" stroke-width="1.5"/>
+                            
+                            <!-- Yuz -->
+                            <ellipse cx="210" cy="180" rx="56" ry="66" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+                            
+                            <!-- Sochlar (oldi qism) -->
+                            <path d="M152 165 C155 110, 265 110, 268 165 C245 135, 175 135, 152 165 Z" fill="#0f172a"/>
+                            
+                            <!-- Ko'zlar (Bizga qarab turgan mehribon nigoh) -->
+                            <ellipse cx="188" cy="175" rx="7" ry="8.5" fill="#0f172a"/>
+                            <circle cx="190" cy="172" r="2.5" fill="#ffffff"/>
+                            <ellipse cx="232" cy="175" rx="7" ry="8.5" fill="#0f172a"/>
+                            <circle cx="234" cy="172" r="2.5" fill="#ffffff"/>
+                            
+                            <!-- Qoshlar -->
+                            <path d="M176 160 Q188 154 198 160" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M222 160 Q232 154 244 160" fill="none" stroke="#0f172a" stroke-width="3" stroke-linecap="round"/>
+                            
+                            <!-- Yonoqlar -->
+                            <ellipse cx="174" cy="195" rx="8" ry="4.5" fill="#fda4af" opacity="0.6"/>
+                            <ellipse cx="246" cy="195" rx="8" ry="4.5" fill="#fda4af" opacity="0.6"/>
+                            
+                            <!-- Tabassum -->
+                            <path d="M192 206 Q210 222 228 206" fill="none" stroke="#be123c" stroke-width="3.5" stroke-linecap="round"/>
+                            
+                            <!-- Qo'llar (Oldinga uzatilgan, dori qutisini ushlab turibdi) -->
+                            <path d="M125 350 C135 320, 155 310, 175 315" fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round"/>
+                            <path d="M295 350 C285 320, 265 310, 245 315" fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round"/>
+                            
+                            <!-- KYUPEN Dori Qutisi (Markazda aniq ko'rinib turibdi) -->
+                            <g transform="translate(148, 285)">
+                                <!-- Quti soyasi -->
+                                <rect x="4" y="6" width="124" height="72" rx="10" fill="#0f172a" opacity="0.15"/>
+                                <!-- Asosiy quti -->
+                                <rect x="0" y="0" width="124" height="72" rx="10" fill="#ffffff" stroke="#10b981" stroke-width="3"/>
+                                <!-- Quti dizayn chizig'i -->
+                                <rect x="0" y="0" width="124" height="20" rx="8" fill="#10b981"/>
+                                <!-- Quti ichidagi yozuv: KYUPEN -->
+                                <text x="62" y="45" font-family="Inter, sans-serif" font-size="20" font-weight="800" fill="#0f172a" text-anchor="middle" letter-spacing="1">KYUPEN</text>
+                                <text x="62" y="61" font-family="Inter, sans-serif" font-size="9" font-weight="600" fill="#059669" text-anchor="middle">Og'riq qoldiruvchi • 20 tab.</text>
+                                <!-- Tibbiy belgi -->
+                                <circle cx="18" cy="10" r="5" fill="#ffffff"/>
+                                <path d="M18 7 V13 M15 10 H21" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+                            </g>
+
+                            <!-- Barmoqlari qutini ushlab turishi -->
+                            <circle cx="152" cy="322" r="11" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+                            <circle cx="268" cy="322" r="11" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+                        </svg>
+
+                        <!-- Floating Badge -->
+                        <div class="absolute -bottom-2 right-4 sm:right-8 bg-white px-4 py-2.5 rounded-2xl shadow-xl border border-emerald-100 flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                                <i class="fa-solid fa-check-double"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-slate-900">100% Original</p>
+                                <p class="text-[11px] text-slate-500">Sertifikatlangan dorilar</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== DORILAR KATALOGI VA POISK ==================== -->
+    <section id="dorilar" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Bo'lim sarlavhasi -->
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="text-emerald-600 font-bold text-sm uppercase tracking-wider">Katalog & Qidiruv</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Barcha Dorilar Ro'yxati</h2>
+                <p class="text-slate-600 mt-3">Kerakli dorini nomi, tarkibi yoki kasallik turi bo'yicha qidiring va bir tugma bilan buyurtma bering.</p>
+            </div>
+
+            <!-- Katta Poisk (Qidiruv) Qutisi -->
+            <div class="max-w-2xl mx-auto mb-8 reveal">
+                <div class="relative flex items-center bg-slate-50 rounded-2xl border-2 border-slate-200 focus-within:border-emerald-500 focus-within:bg-white focus-within:shadow-lg focus-within:shadow-emerald-500/10 transition-all">
+                    <i class="fa-solid fa-magnifying-glass text-emerald-600 pl-5 text-xl"></i>
+                    <input type="text" id="medicine-search" placeholder="Qanday dori kerak? Masalan: Kyupen, Shamollash, Vitamin C..." class="w-full py-4 px-4 text-slate-800 placeholder-slate-400 focus:outline-none bg-transparent text-base">
+                    <button id="clear-search" class="hidden pr-4 text-slate-400 hover:text-slate-600" title="Tozalash">
+                        <i class="fa-solid fa-circle-xmark text-xl"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Kategoriya Filtrlari -->
+            <div id="category-filters" class="flex flex-wrap justify-center gap-2.5 mb-12 reveal">
+                <button class="cat-btn active px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-emerald-50 transition-all" data-cat="Barchasi">Barchasi</button>
+                <button class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-emerald-50 transition-all" data-cat="Og'riq qoldiruvchi">Og'riq qoldiruvchi</button>
+                <button class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-emerald-50 transition-all" data-cat="Shamollash va gripp">Shamollash va gripp</button>
+                <button class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-emerald-50 transition-all" data-cat="Vitaminlar">Vitaminlar</button>
+                <button class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-emerald-50 transition-all" data-cat="Oshqozon-ichak">Oshqozon-ichak</button>
+                <button class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-emerald-50 transition-all" data-cat="Yurak-qon tomir">Yurak-qon tomir</button>
+                <button class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-emerald-50 transition-all" data-cat="Allergiyaga qarshi">Allergiyaga qarshi</button>
+                <button class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-emerald-50 transition-all" data-cat="Antibiotiklar">Antibiotiklar</button>
+            </div>
+
+            <!-- Dorilar Gridi -->
+            <div id="medicine-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- JavaScript orqali to'ldiriladi -->
+            </div>
+
+            <!-- Hech narsa topilmaganda -->
+            <div id="no-results" class="hidden text-center py-16">
+                <div class="w-20 h-20 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4 text-3xl">
+                    <i class="fa-solid fa-pills"></i>
+                </div>
+                <h3 class="text-xl font-bold text-slate-800">Dori topilmadi</h3>
+                <p class="text-slate-500 mt-1">Boshqa nom bilan qidirib ko'ring yoki buyurtma formasiga o'zingiz yozib qoldiring.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== BUYURTMA BERISH FORMASI (TELEGRAM BOT) ==================== -->
+    <section id="buyurtma" class="py-20 bg-gradient-to-br from-slate-900 via-slate-800 to-emerald-950 text-white relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12 reveal">
+                <span class="px-4 py-1.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold uppercase tracking-wider border border-emerald-500/30">Tezkor Ariza</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-4">Dori Buyurtma Qilish</h2>
+                <p class="text-slate-300 mt-3 max-w-xl mx-auto">Ma'lumotlaringizni qoldiring, operatorlarimiz siz bilan bog'lanib, dorini uyingizgacha yetkazib berishadi.</p>
+            </div>
+
+            <form id="order-form" class="bg-white/10 backdrop-blur-lg border border-white/15 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-6 reveal">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Ism -->
+                    <div>
+                        <label for="ism" class="block text-sm font-semibold text-emerald-200 mb-2">Ismingiz *</label>
+                        <input type="text" id="ism" required placeholder="Masalan: Alisher" class="w-full px-4 py-3.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400 focus:bg-white/15 transition-all">
+                    </div>
+
+                    <!-- Familiya -->
+                    <div>
+                        <label for="familiya" class="block text-sm font-semibold text-emerald-200 mb-2">Familiyangiz *</label>
+                        <input type="text" id="familiya" required placeholder="Masalan: Karimov" class="w-full px-4 py-3.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400 focus:bg-white/15 transition-all">
+                    </div>
+
+                    <!-- Telefon raqam -->
+                    <div>
+                        <label for="telefon" class="block text-sm font-semibold text-emerald-200 mb-2">Telefon raqamingiz *</label>
+                        <input type="tel" id="telefon" required placeholder="+998 90 123 45 67" class="w-full px-4 py-3.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400 focus:bg-white/15 transition-all">
+                    </div>
+
+                    <!-- Yosh -->
+                    <div>
+                        <label for="yosh" class="block text-sm font-semibold text-emerald-200 mb-2">Yoshingiz *</label>
+                        <input type="number" id="yosh" min="1" max="120" required placeholder="Masalan: 28" class="w-full px-4 py-3.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400 focus:bg-white/15 transition-all">
+                    </div>
+                </div>
+
+                <!-- Dori turi / nomi -->
+                <div>
+                    <label for="dori-nomi" class="block text-sm font-semibold text-emerald-200 mb-2">Dori nomi yoki turi *</label>
+                    <input type="text" id="dori-nomi" required placeholder="Masalan: Kyupen, Vitamin C..." class="w-full px-4 py-3.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400 focus:bg-white/15 transition-all">
+                </div>
+
+                <!-- Qo'shimcha izoh -->
+                <div>
+                    <label for="izoh" class="block text-sm font-semibold text-emerald-200 mb-2">Qo'shimcha izoh (ixtiyoriy)</label>
+                    <textarea id="izoh" rows="3" placeholder="Manzil yoki qo'shimcha savollaringiz..." class="w-full px-4 py-3.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400 focus:bg-white/15 transition-all"></textarea>
+                </div>
+
+                <!-- Yuborish tugmasi -->
+                <button type="submit" id="submit-btn" class="w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-bold text-lg shadow-xl shadow-emerald-500/30 transition-all flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>Buyurtmani Yuborish</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==================== AFZALLIKLARIMIZ (BIZ HAQIMIZDA) ==================== -->
+    <section id="afzalliklar" class="py-20 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-emerald-600 font-bold text-sm uppercase tracking-wider">Nega aynan biz?</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Bizning Afzalliklarimiz</h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-7 rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl transition-all reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">24/7 Xizmat</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Kunu-tun, dam olish kunlarisiz buyurtmalarni qabul qilamiz va yetkazamiz.</p>
+                </div>
+
+                <div class="bg-white p-7 rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl transition-all reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-truck-fast"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Tezkor Yetkazish</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Shahar bo'ylab 30-45 daqiqa ichida eshigingizgacha yetkazib beramiz.</p>
+                </div>
+
+                <div class="bg-white p-7 rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl transition-all reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-certificate"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Sertifikatlangan</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Barcha dorilar rasmiy distribyutorlardan olinadi va sifat kafolatiga ega.</p>
+                </div>
+
+                <div class="bg-white p-7 rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl transition-all reveal">
+                    <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl mb-5">
+                        <i class="fa-solid fa-user-doctor"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Bepul Maslahat</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Malakali farmatsevtlarimiz sizga to'g'ri dori tanlashda yordam beradi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER (ALOQA) ==================== -->
+    <footer id="aloqa" class="bg-slate-900 text-slate-300 pt-16 pb-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-slate-800">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white">
+                            <i class="fa-solid fa-staff-snake"></i>
+                        </div>
+                        <span class="text-xl font-extrabold text-white">Shifo<span class="text-emerald-500">Apteka</span></span>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Siz va oilangiz salomatligi uchun eng ishonchli va tezkor onlayn dorixona xizmati.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">Aloqa Ma'lumotlari</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-location-dot text-emerald-500"></i> Toshkent sh., Chilonzor tumani, 12-uy</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-phone text-emerald-500"></i> +998 71 200 00 00</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-clock text-emerald-500"></i> Har kuni: 24 soat (Dam olishsiz)</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-4">Ijtimoiy Tarmoqlar</h4>
+                    <div class="flex gap-3">
+                        <a href="#" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-emerald-600 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-telegram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-emerald-600 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-xl bg-slate-800 hover:bg-emerald-600 text-white flex items-center justify-center transition-colors"><i class="fa-brands fa-facebook-f"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 text-center text-xs text-slate-500">
+                &copy; 2026 Shifo Apteka. Barcha huquqlar himoyalangan.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL XABAR (ALERT O'RNIGA) ==================== -->
+    <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-8 text-center shadow-2xl transform transition-all scale-95" id="modal-content">
+            <div id="modal-icon" class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-5 text-3xl">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 id="modal-title" class="text-2xl font-extrabold text-slate-900 mb-2">Muvaffaqiyatli!</h3>
+            <p id="modal-text" class="text-slate-600 text-sm mb-6">Buyurtmangiz qabul qilindi. Tez orada operatorlarimiz siz bilan bog'lanishadi.</p>
+            <button onclick="closeModal()" class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition-colors">
+                Tushunarli
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // 1. Dorilar Bazasi (28 ta mashhur dori)
+        const medicines = [
+            { name: "Kyupen", category: "Og'riq qoldiruvchi", desc: "Kuchli og'riq qoldiruvchi va yallig'lanishga qarshi tabletka.", price: "18 000 so'm" },
+            { name: "Paratsetamol", category: "Shamollash va gripp", desc: "Isitma tushiruvchi va yengil og'riq qoldiruvchi vosita.", price: "5 000 so'm" },
+            { name: "Ibuprofen", category: "Og'riq qoldiruvchi", desc: "Bosh, tish va bo'g'im og'riqlariga qarshi samarali dori.", price: "12 000 so'm" },
+            { name: "Trimol", category: "Og'riq qoldiruvchi", desc: "Bosh og'rig'i, migren va isitmaga qarshi kompleks tabletka.", price: "9 000 so'm" },
+            { name: "Nimesil", category: "Og'riq qoldiruvchi", desc: "Tish, bel va mushak og'riqlarini tez qoldiruvchi kukun.", price: "45 000 so'm" },
+            { name: "Analgin", category: "Og'riq qoldiruvchi", desc: "Turli xil og'riqlar va yuqori haroratni tushirish uchun.", price: "4 000 so'm" },
+            { name: "Sitramon", category: "Og'riq qoldiruvchi", desc: "Bosh og'rig'i va past qon bosimida yordam beruvchi vosita.", price: "6 000 so'm" },
+            { name: "Amoksitsillin", category: "Antibiotiklar", desc: "Nafas yo'llari va bakterial infeksiyalarga qarshi antibiotik.", price: "25 000 so'm" },
+            { name: "Azitromitsin", category: "Antibiotiklar", desc: "Keng spektrli kuchli antibiotik, kuniga 1 marta ichiladi.", price: "32 000 so'm" },
+            { name: "Vitamin C", category: "Vitaminlar", desc: "Immunitetni mustahkamlovchi va shamollashdan himoyalovchi.", price: "15 000 so'm" },
+            { name: "Vitamin D3", category: "Vitaminlar", desc: "Suyaklar mustahkamligi va immunitet uchun muhim vitamin.", price: "38 000 so'm" },
+            { name: "Omega-3", category: "Vitaminlar", desc: "Yurak, miya va ko'z salomatligi uchun baliq yog'i kapsulasi.", price: "65 000 so'm" },
+            { name: "Mezim Forte", category: "Oshqozon-ichak", desc: "Ovqat hazm qilishni yaxshilovchi ferment preparat.", price: "22 000 so'm" },
+            { name: "Linex", category: "Oshqozon-ichak", desc: "Ichak mikroflorasini tiklovchi probiotik kapsulalar.", price: "54 000 so'm" },
+            { name: "No-shpa", category: "Oshqozon-ichak", desc: "Ichki a'zolar spazmi va qorin og'rig'ini qoldiruvchi.", price: "28 000 so'm" },
+            { name: "Validol", category: "Yurak-qon tomir", desc: "Yurak sanchig'i va asabiylashganda tinchlantiruvchi.", price: "7 000 so'm" },
+            { name: "Korvalol", category: "Yurak-qon tomir", desc: "Yurak urishi tezlashganda va uyqusizlikda tomchi dori.", price: "11 000 so'm" },
+            { name: "Loratadin", category: "Allergiyaga qarshi", desc: "Uyqu chaqirmaydigan zamonaviy allergiyaga qarshi tabletka.", price: "10 000 so'm" },
+            { name: "Suprastin", category: "Allergiyaga qarshi", desc: "Toshmalar, qichishish va allergik reaksiyalarga qarshi.", price: "26 000 so'm" },
+            { name: "Rinostop", category: "Shamollash va gripp", desc: "Burun bitishini tez ochuvchi sprey.", price: "19 000 so'm" },
+            { name: "Mukaltin", category: "Shamollash va gripp", desc: "Yo'talni yumshatuvchi va balg'am ko'chiruvchi tabiiy dori.", price: "5 500 so'm" },
+            { name: "Bromgeksin", category: "Shamollash va gripp", desc: "Bronxit va quruq yo'talda balg'am ko'chiruvchi.", price: "14 000 so'm" },
+            { name: "ACC Long", category: "Shamollash va gripp", desc: "Kuchli yo'talda balg'amni suyultiruvchi shivirlaydigan tabletka.", price: "42 000 so'm" },
+            { name: "Teraflu", category: "Shamollash va gripp", desc: "Gripp va shamollash alomatlarini tez bartaraf etuvchi choy.", price: "48 000 so'm" },
+            { name: "Spazmalgon", category: "Og'riq qoldiruvchi", desc: "Spazm va kuchli og'riqlarni qoldiruvchi kompleks vosita.", price: "16 000 so'm" },
+            { name: "Ketonal", category: "Og'riq qoldiruvchi", desc: "O'tkir og'riqlar va bo'g'im yallig'lanishiga qarshi.", price: "34 000 so'm" },
+            { name: "Deksametazon", category: "Allergiyaga qarshi", desc: "Kuchli yallig'lanish va allergiyaga qarshi gormonal vosita.", price: "13 000 so'm" },
+            { name: "Levomikol", category: "Antibiotiklar", desc: "Yara va kuyishlarni tez bitkazuvchi antibakterial maz.", price: "12 500 so'm" }
+        ];
+
+        const medicineGrid = document.getElementById('medicine-grid');
+        const searchInput = document.getElementById('medicine-search');
+        const clearSearchBtn = document.getElementById('clear-search');
+        const noResults = document.getElementById('no-results');
+        const catButtons = document.querySelectorAll('.cat-btn');
+        let currentCategory = 'Barchasi';
+
+        // 2. Dorilarni ekranga chiqarish funksiyasi
+        function renderMedicines(list) {
+            medicineGrid.innerHTML = '';
+            if (list.length === 0) {
+                noResults.classList.remove('hidden');
+                return;
+            }
+            noResults.classList.add('hidden');
+
+            list.forEach((med) => {
+                const card = document.createElement('div');
+                card.className = 'medicine-card bg-white rounded-3xl p-6 border border-slate-200/80 flex flex-col justify-between';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">${med.category}</span>
+                            <div class="w-9 h-9 rounded-xl bg-slate-50 text-emerald-600 flex items-center justify-center">
+                                <i class="fa-solid fa-capsules"></i>
+                            </div>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-slate-900 mb-2">${med.name}</h3>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-5">${med.desc}</p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-base font-extrabold text-slate-900">${med.price}</span>
+                        <button onclick="selectMedicine('${med.name}')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-colors shadow-sm flex items-center gap-1.5">
+                            <span>Buyurtma</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                `;
+                medicineGrid.appendChild(card);
+            });
+        }
+
+        // 3. Filtrlash va Qidirish
+        function filterMedicines() {
+            const query = searchInput.value.toLowerCase().trim();
+            if (query.length > 0) {
+                clearSearchBtn.classList.remove('hidden');
+            } else {
+                clearSearchBtn.classList.add('hidden');
+            }
+
+            const filtered = medicines.filter(med => {
+                const matchesCat = currentCategory === 'Barchasi' || med.category === currentCategory;
+                const matchesQuery = med.name.toLowerCase().includes(query) || 
+                                     med.desc.toLowerCase().includes(query) || 
+                                     med.category.toLowerCase().includes(query);
+                return matchesCat && matchesQuery;
+            });
+            renderMedicines(filtered);
+        }
+
+        searchInput.addEventListener('input', filterMedicines);
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            filterMedicines();
+        });
+
+        catButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                catButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentCategory = btn.getAttribute('data-cat');
+                filterMedicines();
+            });
+        });
+
+        // Hero qidiruvdan katalogga o'tish
+        function scrollToSearch() {
+            const heroVal = document.getElementById('hero-search').value;
+            searchInput.value = heroVal;
+            filterMedicines();
+            document.getElementById('dorilar').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Dori tanlanganda formaga tushirish
+        function selectMedicine(name) {
+            document.getElementById('dori-nomi').value = name;
+            document.getElementById('buyurtma').scrollIntoView({ behavior: 'smooth' });
+            document.getElementById('ism').focus();
+        }
+
+        // 4. Mobil Menyu
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // 5. Telegram Bot Integratsiyasi
+        const BOT_TOKEN = "9185844222:AAH17DHzj7Mr0qCtv2FtB0U8grWGVDcfDZM";
+        const CHAT_ID = "-1005804840754";
+
+        document.getElementById('order-form').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const submitBtn = document.getElementById('submit-btn');
+            const originalHTML = submitBtn.innerHTML;
+
+            const ism = document.getElementById('ism').value.trim();
+            const familiya = document.getElementById('familiya').value.trim();
+            const telefon = document.getElementById('telefon').value.trim();
+            const yosh = document.getElementById('yosh').value.trim();
+            const dori = document.getElementById('dori-nomi').value.trim();
+            const izoh = document.getElementById('izoh').value.trim() || "Yo'q";
+
+            const message = `🏥 *Yangi Buyurtma (Shifo Apteka)*\n\n` +
+                            `👤 *Ism:* ${ism}\n` +
+                            `👥 *Familiya:* ${familiya}\n` +
+                            `📞 *Telefon:* ${telefon}\n` +
+                            `🎂 *Yosh:* ${yosh}\n` +
+                            `💊 *Dori:* ${dori}\n` +
+                            `📝 *Izoh:* ${izoh}`;
+
+            // Loading holati
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> <span>Yuborilmoqda...</span>`;
+
+            try {
+                const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        chat_id: CHAT_ID,
+                        text: message,
+                        parse_mode: 'Markdown'
+                    })
+                });
+
+                if (response.ok) {
+                    showModal(true, "Buyurtma yuborildi!", "Ma'lumotlaringiz Telegram orqali operatorlarimizga yetkazildi. Tez orada siz bilan bog'lanamiz.");
+                    this.reset();
+                } else {
+                    throw new Error("Server xatosi");
+                }
+            } catch (error) {
+                showModal(false, "Xatolik yuz berdi", "Buyurtmani yuborishda muammo bo'ldi. Iltimos, internet aloqangizni tekshiring yoki qayta urinib ko'ring.");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalHTML;
+            }
+        });
+
+        // Modal funksiyalari
+        const modal = document.getElementById('modal');
+        function showModal(isSuccess, title, text) {
+            const icon = document.getElementById('modal-icon');
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-text').innerText = text;
+
+            if (isSuccess) {
+                icon.className = "w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-5 text-3xl";
+                icon.innerHTML = '<i class="fa-solid fa-check"></i>';
+            } else {
+                icon.className = "w-16 h-16 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-5 text-3xl";
+                icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i>';
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 6. Scroll Reveal Animatsiyasi (IntersectionObserver)
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Boshlang'ich dorilarni yuklash
+        renderMedicines(medicines);
+    </script>
+</body>
+</html>
